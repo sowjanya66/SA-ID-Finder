@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Holiday_Type__c</fullName>
+    <description>The type of holidays to retrieve from Calendarific (e.g. national, local, religious).</description>
+    <label>Holiday Type</label>
+    <length>50</length>
+    <type>Text</type>
+</CustomField>

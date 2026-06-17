@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <version>59.0</version>
+
+    <types>
+        <members>SA_ID_Holiday_Finder</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <types>
+        <members>saIdHolidayFinder</members>
+        <name>CustomTab</name>
+    </types>
+
+    <types>
+        <members>SA_ID_Holiday_Finder</members>
+        <name>CustomApplication</name>
+    </types>
+
+</Package>

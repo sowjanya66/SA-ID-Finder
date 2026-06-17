@@ -1,0 +1,211 @@
+<template>
+    <div class="page-wrapper">
+
+        <!-- ═══════════════════════════════════════════════════ HEADER -->
+        <header class="page-header">
+            <div class="header-content">
+                <div class="header-icon">🇿🇦</div>
+                <div>
+                    <h1 class="header-title">SA ID Holiday Finder</h1>
+                    <p class="header-subtitle">Powered by Calendarific &amp; Salesforce</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-main">
+
+            <!-- ════════════════════════════════════════ INFO CARD -->
+            <section class="info-card" aria-label="About this tool">
+                <div class="info-icon">ℹ️</div>
+                <div class="info-body">
+                    <h2 class="info-title">What does this tool do?</h2>
+                    <p class="info-text">
+                        Enter your 13-digit <strong>South African ID Number</strong> to instantly:
+                    </p>
+                    <ul class="info-list">
+                        <li>✅ Validate your ID using the official SA checksum algorithm</li>
+                        <li>📅 Decode your <strong>Date of Birth</strong>, <strong>Gender</strong> &amp; <strong>Citizenship</strong></li>
+                        <li>🗓️ Discover all <strong>South African public holidays</strong> for your birth year</li>
+                        <li>🔢 Track how many times your ID has been searched</li>
+                    </ul>
+                    <p class="info-note">
+                        <strong>Privacy notice:</strong> Only the decoded fields are stored — never your raw personal data beyond the ID number itself.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ════════════════════════════════════════ SEARCH CARD -->
+            <section class="search-card">
+                <h2 class="search-title">Enter Your SA ID Number</h2>
+
+                <div class="input-group">
+                    <label class="input-label" for="idInput">South African ID Number</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🪪</span>
+                        <input
+                            id="idInput"
+                            type="text"
+                            class={inputClass}
+                            value={idNumber}
+                            placeholder="e.g. 9001015000002"
+                            maxlength="13"
+                            inputmode="numeric"
+                            pattern="[0-9]{13}"
+                            autocomplete="off"
+                            aria-label="South African ID Number"
+                            aria-describedby="idHint idError"
+                            onkeyup={handleInput}
+                            oninput={handleInput}
+                        />
+                        <template if:true={showValidTick}>
+                            <span class="input-status valid">✓</span>
+                        </template>
+                        <template if:true={showInvalidCross}>
+                            <span class="input-status invalid">✗</span>
+                        </template>
+                    </div>
+                    <p id="idHint" class="input-hint">Enter all 13 digits of your SA ID number</p>
+
+                    <!-- Inline error message -->
+                    <template if:true={validationError}>
+                        <p id="idError" class="error-message" role="alert">
+                            <span class="error-icon">⚠️</span> {validationError}
+                        </p>
+                    </template>
+                </div>
+
+                <!-- Progress dots (character counter) -->
+                <div class="char-dots" aria-hidden="true">
+                    <template for:each={charDots} for:item="dot">
+                        <span key={dot.key} class={dot.cls}></span>
+                    </template>
+                </div>
+                <p class="char-count">{charCount} / 13 digits entered</p>
+
+                <button
+                    class="search-btn"
+                    disabled={isSearchDisabled}
+                    onclick={handleSearch}
+                    aria-label="Search for public holidays"
+                >
+                    <template if:true={isLoading}>
+                        <span class="spinner" aria-hidden="true"></span>
+                        Searching…
+                    </template>
+                    <template if:false={isLoading}>
+                        🔍 Search Public Holidays
+                    </template>
+                </button>
+            </section>
+
+            <!-- ════════════════════════════════════════ ERROR BANNER -->
+            <template if:true={serverError}>
+                <div class="error-banner" role="alert">
+                    <span>❌</span>
+                    <span>{serverError}</span>
+                </div>
+            </template>
+
+            <!-- ════════════════════════════════════════ RESULTS SECTION -->
+            <template if:true={showResults}>
+                <section class="results-section" aria-live="polite">
+
+                    <!-- ── ID Summary Card ── -->
+                    <div class="id-summary-card">
+                        <div class="summary-header">
+                            <span class="summary-icon">🪪</span>
+                            <div>
+                                <h3 class="summary-title">ID Decoded Successfully</h3>
+                                <p class="summary-id">{result.idNumber}</p>
+                            </div>
+                            <div class="search-badge" title="Total times this ID has been searched">
+                                <span class="badge-count">{result.searchCount}</span>
+                                <span class="badge-label">search{searchCountSuffix}</span>
+                            </div>
+                        </div>
+
+                        <div class="decoded-grid">
+                            <div class="decoded-item">
+                                <span class="decoded-icon">📅</span>
+                                <div>
+                                    <p class="decoded-label">Date of Birth</p>
+                                    <p class="decoded-value">{formattedDOB}</p>
+                                </div>
+                            </div>
+                            <div class="decoded-item">
+                                <span class="decoded-icon">{genderIcon}</span>
+                                <div>
+                                    <p class="decoded-label">Gender</p>
+                                    <p class="decoded-value">{result.gender}</p>
+                                </div>
+                            </div>
+                            <div class="decoded-item">
+                                <span class="decoded-icon">{citizenIcon}</span>
+                                <div>
+                                    <p class="decoded-label">Citizenship</p>
+                                    <p class="decoded-value">{citizenLabel}</p>
+                                </div>
+                            </div>
+                            <div class="decoded-item">
+                                <span class="decoded-icon">🗓️</span>
+                                <div>
+                                    <p class="decoded-label">Birth Year</p>
+                                    <p class="decoded-value">{result.birthYear}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Holidays Card ── -->
+                    <div class="holidays-card">
+                        <div class="holidays-header">
+                            <h3 class="holidays-title">
+                                🇿🇦 South African Public Holidays — {result.birthYear}
+                            </h3>
+                            <span class="holiday-count">{holidayCount} holidays found</span>
+                        </div>
+
+                        <template if:true={hasHolidays}>
+                            <ul class="holiday-list" role="list">
+                                <template for:each={result.holidays} for:item="holiday">
+                                    <li key={holiday.holidayDate} class="holiday-item">
+                                        <div class="holiday-date-badge">
+                                            <span class="hd-month">{holiday.month}</span>
+                                            <span class="hd-day">{holiday.day}</span>
+                                        </div>
+                                        <div class="holiday-info">
+                                            <p class="holiday-name">{holiday.name}</p>
+                                            <p class="holiday-type">{holiday.holidayType}</p>
+                                            <template if:true={holiday.description}>
+                                                <p class="holiday-desc">{holiday.description}</p>
+                                            </template>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+
+                        <template if:false={hasHolidays}>
+                            <div class="no-holidays">
+                                <p>No holiday data available for {result.birthYear}.</p>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- ── Search Again ── -->
+                    <div class="search-again">
+                        <button class="reset-btn" onclick={handleReset}>
+                            🔄 Search Another ID
+                        </button>
+                    </div>
+
+                </section>
+            </template>
+
+        </main>
+
+        <footer class="page-footer">
+            <p>© 2024 SA ID Holiday Finder &nbsp;|&nbsp; Built on Salesforce LWC &nbsp;|&nbsp; Holidays by Calendarific</p>
+        </footer>
+    </div>
+</template>

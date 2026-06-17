@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SA_Citizen__c</fullName>
+    <description>Indicates whether the person is a South African citizen or permanent resident, decoded from the SA ID Number.</description>
+    <label>SA Citizen</label>
+    <required>false</required>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

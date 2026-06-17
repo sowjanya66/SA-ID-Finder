@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <version>59.0</version>
+
+    <types>
+        <members>SAIDHolidayController</members>
+        <members>SAIDHolidayControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+
+    <types>
+        <members>SA_ID_Record__c</members>
+        <members>Calendarific_Setting__mdt</members>
+        <name>CustomObject</name>
+    </types>
+
+    <types>
+        <members>SA_ID_Record__c.ID_Number__c</members>
+        <members>SA_ID_Record__c.Date_of_Birth__c</members>
+        <members>SA_ID_Record__c.Gender__c</members>
+        <members>SA_ID_Record__c.SA_Citizen__c</members>
+        <members>SA_ID_Record__c.Birth_Year__c</members>
+        <members>SA_ID_Record__c.Search_Count__c</members>
+        <members>Calendarific_Setting__mdt.API_Key__c</members>
+        <members>Calendarific_Setting__mdt.Country_Code__c</members>
+        <members>Calendarific_Setting__mdt.Holiday_Type__c</members>
+        <name>CustomField</name>
+    </types>
+
+    <types>
+        <members>Calendarific_Setting.Default</members>
+        <name>CustomMetadata</name>
+    </types>
+
+    <types>
+        <members>saIdHolidayFinder</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <types>
+        <members>Calendarific_API</members>
+        <name>NamedCredential</name>
+    </types>
+
+    <types>
+        <members>SA_ID_Holiday_Finder_Access</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>Calendarific_API</members>
+        <name>RemoteSiteSetting</name>
+    </types>
+
+    <types>
+        <members>SA_ID_Record__c-SA ID Record Layout</members>
+        <name>Layout</name>
+    </types>
+
+</Package>

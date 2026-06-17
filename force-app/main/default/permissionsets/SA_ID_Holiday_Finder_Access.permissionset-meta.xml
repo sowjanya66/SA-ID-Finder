@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants all permissions required to use the SA ID Holiday Finder application. Assign to end users and integration users.</description>
+    <label>SA ID Holiday Finder Access</label>
+
+    <!-- Apex Class -->
+    <classAccesses>
+        <apexClass>SAIDHolidayController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+
+    <!-- Custom Object — Create, Read, Edit only. Delete disabled to preserve audit trail -->
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>SA_ID_Record__c</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+
+    <!-- Field-Level Security — ID_Number__c excluded (required field rule) -->
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SA_ID_Record__c.Date_of_Birth__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SA_ID_Record__c.Gender__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SA_ID_Record__c.SA_Citizen__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SA_ID_Record__c.Search_Count__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SA_ID_Record__c.Birth_Year__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+
+    <!-- Custom Metadata Type read access -->
+    <customMetadataTypeAccesses>
+        <enabled>true</enabled>
+        <name>Calendarific_Setting__mdt</name>
+    </customMetadataTypeAccesses>
+
+</PermissionSet>

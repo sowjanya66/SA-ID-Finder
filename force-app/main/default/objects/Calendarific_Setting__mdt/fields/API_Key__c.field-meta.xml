@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>API_Key__c</fullName>
+    <description>The Calendarific API key. Store here to avoid hardcoding in Apex classes.</description>
+    <label>API Key</label>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>
